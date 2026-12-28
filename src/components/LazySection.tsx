@@ -3,12 +3,14 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useEffect, useState } from "react";
 
 interface LazySectionProps {
+  /** Fica no contêiner, para que os links de âncora funcionem antes de a seção carregar. */
+  id?: string;
   children: React.ReactNode;
   fallbackHeight?: string;
   className?: string;
 }
 
-const LazySection = ({ children, fallbackHeight = "400px", className = "" }: LazySectionProps) => {
+const LazySection = ({ id, children, fallbackHeight = "400px", className = "" }: LazySectionProps) => {
   const [isSupported, setIsSupported] = useState(true);
 
   useEffect(() => {
@@ -23,11 +25,11 @@ const LazySection = ({ children, fallbackHeight = "400px", className = "" }: Laz
 
   // Fallback: se não suportado, renderiza diretamente
   if (!isSupported) {
-    return <div className={className}>{children}</div>;
+    return <div id={id} className={className}>{children}</div>;
   }
 
   return (
-    <div ref={ref} className={className} style={{ minHeight: inView ? "auto" : fallbackHeight }}>
+    <div ref={ref} id={id} className={className} style={{ minHeight: inView ? "auto" : fallbackHeight }}>
       {inView ? children : (
         <div className="flex items-center justify-center" style={{ height: fallbackHeight }}>
           <div className="w-full max-w-4xl mx-auto px-4 space-y-4">

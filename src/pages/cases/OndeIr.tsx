@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -17,6 +17,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useCaseMeta } from "@/hooks/use-case-meta";
 import Reveal from "@/components/cases/Reveal";
 import { ondeIrCase as c, PRODUCT_URL, YOUTUBE_URL } from "@/data/ondeIrCase";
 
@@ -50,48 +51,7 @@ const OndeIr = () => {
   const [videoOn, setVideoOn] = useState(false);
   const videoId = YOUTUBE_URL ? youtubeId(YOUTUBE_URL) : "";
 
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = c.meta.title;
-
-    const setMeta = (selector: string, attr: string, key: string, content: string) => {
-      let tag = document.querySelector<HTMLMetaElement>(selector);
-      if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute(attr, key);
-        document.head.appendChild(tag);
-      }
-      const previous = tag.getAttribute("content");
-      tag.setAttribute("content", content);
-      return () => {
-        if (previous !== null) tag!.setAttribute("content", previous);
-      };
-    };
-
-    const restores = [
-      setMeta('meta[name="description"]', "name", "description", c.meta.description),
-      setMeta('meta[property="og:title"]', "property", "og:title", c.meta.title),
-      setMeta('meta[property="og:description"]', "property", "og:description", c.meta.description),
-      setMeta('meta[property="og:type"]', "property", "og:type", "article"),
-    ];
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute("href") ?? null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${window.location.origin}/cases/onde-ir`;
-
-    window.scrollTo(0, 0);
-
-    return () => {
-      document.title = previousTitle;
-      restores.forEach((restore) => restore());
-      if (previousCanonical && canonical) canonical.setAttribute("href", previousCanonical);
-    };
-  }, []);
+  useCaseMeta(c.meta, "onde-ir");
 
   return (
     <div className="min-h-screen bg-background">
@@ -599,7 +559,7 @@ const OndeIr = () => {
             <dl className="mt-14 grid md:grid-cols-3 gap-10">
               {c.roi.metrics.map((metric, i) => (
                 <Reveal key={metric.label} delay={i * 100}>
-                  <dt className="text-4xl md:text-6xl font-bold text-ondeir">{metric.value}</dt>
+                  <dt className="text-4xl lg:text-5xl font-bold text-ondeir">{metric.value}</dt>
                   <dd className="mt-3 text-sm text-muted-foreground">{metric.label}</dd>
                 </Reveal>
               ))}
@@ -654,6 +614,7 @@ const OndeIr = () => {
                 {c.closing.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
+                <p className="text-sm italic">{c.closing.note}</p>
               </div>
             </Reveal>
             <Reveal delay={120}>

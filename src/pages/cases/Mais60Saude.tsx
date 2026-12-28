@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowLeft,
@@ -22,6 +21,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { useCaseMeta } from "@/hooks/use-case-meta";
 import Reveal from "@/components/cases/Reveal";
 import PhoneFrame from "@/components/cases/PhoneFrame";
 import { mais60Case as c } from "@/data/mais60Case";
@@ -49,48 +49,7 @@ const Eyebrow = ({ children }: { children: string }) => (
 );
 
 const Mais60Saude = () => {
-  useEffect(() => {
-    const previousTitle = document.title;
-    document.title = c.meta.title;
-
-    const setMeta = (selector: string, attr: string, key: string, content: string) => {
-      let tag = document.querySelector<HTMLMetaElement>(selector);
-      if (!tag) {
-        tag = document.createElement("meta");
-        tag.setAttribute(attr, key);
-        document.head.appendChild(tag);
-      }
-      const previous = tag.getAttribute("content");
-      tag.setAttribute("content", content);
-      return () => {
-        if (previous !== null) tag!.setAttribute("content", previous);
-      };
-    };
-
-    const restores = [
-      setMeta('meta[name="description"]', "name", "description", c.meta.description),
-      setMeta('meta[property="og:title"]', "property", "og:title", c.meta.title),
-      setMeta('meta[property="og:description"]', "property", "og:description", c.meta.description),
-      setMeta('meta[property="og:type"]', "property", "og:type", "article"),
-    ];
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    const previousCanonical = canonical?.getAttribute("href") ?? null;
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.rel = "canonical";
-      document.head.appendChild(canonical);
-    }
-    canonical.href = `${window.location.origin}/cases/mais-60-saude`;
-
-    window.scrollTo(0, 0);
-
-    return () => {
-      document.title = previousTitle;
-      restores.forEach((restore) => restore());
-      if (previousCanonical && canonical) canonical.setAttribute("href", previousCanonical);
-    };
-  }, []);
+  useCaseMeta(c.meta, "mais-60-saude");
 
   return (
     <div className="min-h-screen bg-background">

@@ -40,9 +40,9 @@ export default defineConfig(({ mode }) => ({
         ],
       },
       manifest: {
-        name: "João Maciel - Product Manager | Portfólio",
+        name: "João Maciel — Product Manager · IA aplicada à Saúde | Portfólio",
         short_name: "João Maciel",
-        description: "Product Manager | Mobile app",
+        description: "Product Manager de IA generativa em saúde. Agentes e copilotos em produção na Unimed-BH, produtização B2B e governança de IA.",
         theme_color: "#1a1a2e",
         background_color: "#1a1a2e",
         display: "standalone",

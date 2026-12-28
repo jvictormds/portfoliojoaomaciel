@@ -16,6 +16,10 @@ const AdminRoutes = lazy(() => import("./components/admin/AdminRoutes"));
 const CaseOndeIr = lazy(() => import("./pages/cases/OndeIr"));
 const CaseMais60 = lazy(() => import("./pages/cases/Mais60Saude"));
 const CaseHorizontesHub = lazy(() => import("./pages/cases/AtendimentoHorizontesHub"));
+const CaseOndeIrDigital = lazy(() => import("./pages/cases/OndeIrDigital"));
+const CaseCopilotosSol = lazy(() => import("./pages/cases/CopilotosSol"));
+const CaseCopilotoAtendimento = lazy(() => import("./pages/cases/CopilotoAtendimento"));
+const CaseAutomacaoFinanceira = lazy(() => import("./pages/cases/AutomacaoFinanceira"));
 
 
 const App = () => (
@@ -32,6 +36,38 @@ const App = () => (
             element={
               <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Carregando...</div>}>
                 <CaseOndeIr />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/cases/onde-ir-digital"
+            element={
+              <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Carregando...</div>}>
+                <CaseOndeIrDigital />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/cases/copilotos-sol"
+            element={
+              <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Carregando...</div>}>
+                <CaseCopilotosSol />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/cases/copiloto-atendimento"
+            element={
+              <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Carregando...</div>}>
+                <CaseCopilotoAtendimento />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/cases/automacao-financeira"
+            element={
+              <Suspense fallback={<div className="min-h-screen flex items-center justify-center">Carregando...</div>}>
+                <CaseAutomacaoFinanceira />
               </Suspense>
             }
           />

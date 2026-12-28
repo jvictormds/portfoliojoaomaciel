@@ -94,6 +94,43 @@ All colors MUST be HSL.
   }
 
 
+  /* Temas das páginas que usam o CaseTemplate */
+  .case-theme-green {
+    --case: 142 64% 28%;
+    --case-foreground: 0 0% 100%;
+    --case-soft: 142 60% 96%;
+    --case-deep: 150 45% 12%;
+    --case-deep-foreground: 142 25% 96%;
+    --case-on-deep: 142 70% 68%;
+  }
+
+  .case-theme-blue {
+    --case: 217 70% 42%;
+    --case-foreground: 0 0% 100%;
+    --case-soft: 217 60% 96%;
+    --case-deep: 220 45% 12%;
+    --case-deep-foreground: 217 25% 96%;
+    --case-on-deep: 217 70% 68%;
+  }
+
+  .case-theme-rose {
+    --case: 345 65% 42%;
+    --case-foreground: 0 0% 100%;
+    --case-soft: 345 60% 96%;
+    --case-deep: 340 45% 12%;
+    --case-deep-foreground: 345 25% 96%;
+    --case-on-deep: 345 70% 68%;
+  }
+
+  .case-theme-amber {
+    --case: 28 80% 34%;
+    --case-foreground: 0 0% 100%;
+    --case-soft: 28 60% 96%;
+    --case-deep: 26 45% 12%;
+    --case-deep-foreground: 28 25% 96%;
+    --case-on-deep: 28 70% 68%;
+  }
+
   .dark {
     --background: 210 11% 8%;
     --foreground: 210 17% 90%;
