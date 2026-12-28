@@ -21,12 +21,12 @@ export const translations = {
     hero: {
       role: "AI Product Specialist",
       name: "João Maciel",
-      subtitle: "Product manager especialista em IA e Inovação",
+      subtitle: "Product Manager · IA aplicada à Saúde",
       description: "",
       highlights: {
-        growth: "+ 28 p.p ativação de clientes desde 2023",
-        credit: "+ 5.7 milhões de clientes ativados no app",
-        retention: "90% de reuso mensal"
+        cost: { value: "−53% a −58%", label: "no custo diário do Onde Ir após a arquitetura multiagente" },
+        adoption: { value: "74%", label: "dos médicos da base usaram os Copilotos de IA no SOL em 4 meses" },
+        summit: { value: "AWS Summit 2026", label: "case Onde Ir selecionado para o evento em São Paulo" }
       },
       cta: {
         viewProjects: "Resultados",
@@ -38,7 +38,7 @@ export const translations = {
     // About
     about: {
       title: "Sobre mim",
-      intro: "🎯 Product owner sênior (PSPO II) com 7 anos de experiência no setor financeiro, focado na estratégia de produto e na gestão do ciclo de vida de produtos digitais (App Mobile). Minha principal missão no Banco Mercantil é aumentar a adesão, aquisição e retenção no aplicativo, alinhando o produto aos OKRs de negócio.\n\n📈 Focado na otimização de performance e KPIs, colidero a estratégia que elevou a penetração de clientes no app de 52% (2023) para 80% (2025). Paralelamente, entregamos um aumento de +34% na base de clientes ativos totais e uma redução de -15% na perda de cadastros (via otimização de reconhecimento facial).\n\n📊 Para atingir esses resultados, utilizo uma forte vivência em roadmap, gestão de stakeholders, Product Discovery, Testes A/B e Análise de Dados, otimizando o fluxo de desenvolvimento ágil (Scrum) para reduzir o lead time e aumentar a velocidade de entrega de valor.",
+      intro: "Product Manager com 7 anos em produtos digitais e dados, hoje focado em IA generativa aplicada à saúde. Na Unimed-BH (Horizontes Hub), lidero produtos de IA em produção e os transformo em ofertas para outras operadoras do Sistema Unimed: discovery, desenho da solução com o time técnico, governança clínica, precificação e propostas técnicas.\n\nComo Product Lead do Onde Ir, conduzi a evolução para a arquitetura multiagente na AWS, que reduziu de 53% a 58% o custo diário de operação do produto. O case foi selecionado para o AWS Summit São Paulo 2026.\n\nAntes, fui Product Owner do app do Banco Mercantil, com +34% na base de clientes ativos. Tenho as certificações PSPO II e AI Product Specialist (PM3).",
       profile: {
         title: "Perfil Profissional",
         description1: "Apoio na estratégia do aplicativo do Banco Mercantil, alinhando requisitos ao plano de negócios e focado em impulsionar o crescimento da base de usuários ativos.",
@@ -134,12 +134,40 @@ export const translations = {
           category: "Estudo de caso - Localiza&Co",
           tags: ["OKRs", "Planejamento", "Product Strategy", "RICE", "Financiamento Digital"]
         },
-        ondeIrDigital: {
-          title: "Onde Ir Digital",
+        ondeIr: {
+          title: "Onde Ir",
           subtitle: "Do 'não sei pra onde ir' ao encaminhamento certo em menos de 1 minuto",
           description: "Como transformamos a dúvida mais cara da jornada do beneficiário — 'qual canal de saúde devo usar agora?' — em uma triagem conversacional com IA, entregue dentro do WhatsApp, sem diagnóstico e com guardrails clínicos.",
           category: "Product Management & IA — Unimed BH / Horizontes Hub",
           tags: ["GenAI", "Conversational UX", "Triagem em saúde", "WhatsApp", "Prompt Engineering", "LLM Guardrails", "Discovery"]
+        },
+        ondeIrDigital: {
+          title: "Onde Ir Digital",
+          subtitle: "De produto interno a produto de mercado",
+          description: "Como um agente de IA que funcionava para uma operadora virou um produto instalável em outras operadoras do Sistema Unimed, com API, versões comerciais e simuladores de custo.",
+          category: "Product Strategy & Go-to-Market — Horizontes Hub",
+          tags: ["Produtização", "Go-to-Market", "API-first", "B2B", "Pricing", "SaaS", "Saúde Digital"]
+        },
+        copilotosSol: {
+          title: "Copilotos de IA no SOL",
+          subtitle: "Adoção como métrica de produto no consultório",
+          description: "Como medimos o uso de copilotos de IA generativa por médicos cooperados e usamos os dados para decidir onde ampliar. 74% dos médicos da base usaram algum copiloto em 4 meses.",
+          category: "GenAI & Healthcare — Unimed-BH",
+          tags: ["GenAI", "Copilotos", "RAG", "Healthcare AI", "Métricas de adoção", "Governança de IA"]
+        },
+        copilotoAtendimento: {
+          title: "Copiloto de Atendimento",
+          subtitle: "Do piloto ao business case",
+          description: "Como um piloto com −19,5% no tempo médio de atendimento virou um plano de escala com argumento financeiro e integração aos sistemas do atendimento.",
+          category: "GenAI & Customer Service — Unimed-BH",
+          tags: ["GenAI", "Copilotos", "RAG", "Customer Service", "Business Case", "ROI", "Integrações"]
+        },
+        automacaoFinanceira: {
+          title: "Automação financeira com IA",
+          subtitle: "Do mapeamento ao app em uso",
+          description: "Como prototipagem rápida e agentes corporativos provaram automações em processos financeiros sem depender do ciclo longo de TI.",
+          category: "AI Automation & Rapid Prototyping",
+          tags: ["AI Automation", "Prototipagem rápida", "Lovable", "Copilot Studio", "Agentes de IA", "Processos financeiros"]
         },
         mais60Saude: {
           title: "Mais 60 Saúde",
@@ -165,6 +193,8 @@ export const translations = {
       subtitle: "Formação acadêmica sólida e certificações reconhecidas internacionalmente em gestão de produtos e análise de negócios.",
       academic: "Formação Acadêmica",
       certifications: "Principais certificações",
+      languages: "Idiomas",
+      community: "Comunidade e eventos",
       courses: "Cursos Complementares",
       status: {
         ongoing: "Em andamento",
@@ -219,7 +249,7 @@ export const translations = {
     
     // Footer
     footer: {
-      description: "Product Owner especializado em produtos digitais bancários, com foco em crescimento, inovação e experiência do usuário.",
+      description: "Product Manager de IA generativa aplicada à saúde.",
       navigation: "Navegação",
       contactInfo: "Contato",
       location: "Belo Horizonte, MG",
@@ -261,12 +291,12 @@ export const translations = {
     hero: {
       role: "AI Product Specialist",
       name: "João Maciel",
-      subtitle: "Product manager specialized in AI and Innovation",
+      subtitle: "Product Manager · AI for Healthcare",
       description: "",
       highlights: {
-        growth: "+ 28 p.p client activation since 2023",
-        credit: "+ 5.7 million customers activated in the app",
-        retention: "90% monthly reuse"
+        cost: { value: "−53% to −58%", label: "in Onde Ir daily running cost after the multi-agent architecture" },
+        adoption: { value: "74%", label: "of the physicians in scope used the SOL AI Copilots within 4 months" },
+        summit: { value: "AWS Summit 2026", label: "Onde Ir case selected for the São Paulo event" }
       },
       cta: {
         viewProjects: "Results",
@@ -278,7 +308,7 @@ export const translations = {
     // About
     about: {
       title: "About me",
-      intro: "7 years of experience in the banking sector, I worked as a data analyst, security analyst, business analyst and I am currently a product manager in the squad responsible for the Mercantil app",
+      intro: "Product Manager with 7 years in digital products and data, now focused on generative AI for healthcare. At Unimed-BH (Horizontes Hub), I lead AI products in production and turn them into offers for other health plan operators in the Unimed System: discovery, solution design with the technical team, clinical governance, pricing and technical proposals.\n\nAs Product Lead of Onde Ir, I led its move to a multi-agent architecture on AWS, which cut the product’s daily running cost by 53% to 58%. The case was selected for AWS Summit São Paulo 2026.\n\nBefore that, I was Product Owner of the Banco Mercantil app, with +34% growth in active customers. I hold the PSPO II and AI Product Specialist (PM3) certifications.",
       profile: {
         title: "Professional Profile",
         description1: "Support the Banco Mercantil app strategy, aligning requirements with the business plan and focused on driving active user base growth.",
@@ -374,12 +404,40 @@ export const translations = {
           category: "Case study - Localiza&Co",
           tags: ["OKRs", "Planning", "Product Strategy", "RICE", "Digital Financing"]
         },
-        ondeIrDigital: {
-          title: "Onde Ir Digital",
+        ondeIr: {
+          title: "Onde Ir",
           subtitle: "From 'I don't know where to go' to the right channel in under 1 minute",
           description: "How we turned the costliest question in the member journey — 'which healthcare channel should I use now?' — into an AI conversational triage delivered inside WhatsApp, with no diagnosis and clinical guardrails.",
           category: "Product Management & AI — Unimed BH / Horizontes Hub",
           tags: ["GenAI", "Conversational UX", "Healthcare triage", "WhatsApp", "Prompt Engineering", "LLM Guardrails", "Discovery"]
+        },
+        ondeIrDigital: {
+          title: "Onde Ir Digital",
+          subtitle: "From internal product to market product",
+          description: "How an AI agent that worked for one health plan operator became a product other operators in the Unimed System can install, with an API, commercial tiers and cost simulators.",
+          category: "Product Strategy & Go-to-Market — Horizontes Hub",
+          tags: ["Productization", "Go-to-Market", "API-first", "B2B", "Pricing", "SaaS", "Digital Health"]
+        },
+        copilotosSol: {
+          title: "AI Copilots in SOL",
+          subtitle: "Adoption as a product metric in the doctor's office",
+          description: "How we measured physicians' use of generative AI copilots and used the data to decide where to expand. 74% of the physicians in scope used a copilot within 4 months.",
+          category: "GenAI & Healthcare — Unimed-BH",
+          tags: ["GenAI", "Copilots", "RAG", "Healthcare AI", "Adoption metrics", "AI Governance"]
+        },
+        copilotoAtendimento: {
+          title: "Customer Service Copilot",
+          subtitle: "From pilot to business case",
+          description: "How a pilot with −19.5% average handling time became a plan to scale, backed by a financial case and integration with customer service systems.",
+          category: "GenAI & Customer Service — Unimed-BH",
+          tags: ["GenAI", "Copilots", "RAG", "Customer Service", "Business Case", "ROI", "Integrations"]
+        },
+        automacaoFinanceira: {
+          title: "Financial automation with AI",
+          subtitle: "From process mapping to an app in use",
+          description: "How rapid prototyping and corporate agents proved automations in financial processes without waiting on a long IT cycle.",
+          category: "AI Automation & Rapid Prototyping",
+          tags: ["AI Automation", "Rapid prototyping", "Lovable", "Copilot Studio", "AI Agents", "Financial processes"]
         },
         mais60Saude: {
           title: "Mais 60 Saúde",
@@ -406,6 +464,8 @@ export const translations = {
       subtitle: "Solid academic background and internationally recognized certifications in product management and business analysis.",
       academic: "Academic Education",
       certifications: "Key certifications",
+      languages: "Languages",
+      community: "Community and events",
       courses: "Additional Courses",
       status: {
         ongoing: "Ongoing",
@@ -460,7 +520,7 @@ export const translations = {
     
     // Footer
     footer: {
-      description: "Product Owner specialized in banking digital products, focused on growth, innovation and user experience.",
+      description: "Product Manager for generative AI in healthcare.",
       navigation: "Navigation",
       contactInfo: "Contact",
       location: "Belo Horizonte, MG",

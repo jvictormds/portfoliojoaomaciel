@@ -94,15 +94,55 @@ const Cases = () => {
       tags: t.cases.items.interArcade.tags,
     },
     {
+      id: "onde-ir",
+      title: t.cases.items.ondeIr.title,
+      subtitle: t.cases.items.ondeIr.subtitle,
+      description: t.cases.items.ondeIr.description,
+      category: t.cases.items.ondeIr.category,
+      year: "2026",
+      pageUrl: "/cases/onde-ir",
+      testUrl: "https://ondeir.horizonteshub.com.br",
+      tags: t.cases.items.ondeIr.tags,
+    },
+    {
       id: "onde-ir-digital",
       title: t.cases.items.ondeIrDigital.title,
       subtitle: t.cases.items.ondeIrDigital.subtitle,
       description: t.cases.items.ondeIrDigital.description,
       category: t.cases.items.ondeIrDigital.category,
       year: "2026",
-      pageUrl: "/cases/onde-ir",
-      testUrl: "https://ondeir.horizonteshub.com.br",
+      pageUrl: "/cases/onde-ir-digital",
       tags: t.cases.items.ondeIrDigital.tags,
+    },
+    {
+      id: "copilotos-sol",
+      title: t.cases.items.copilotosSol.title,
+      subtitle: t.cases.items.copilotosSol.subtitle,
+      description: t.cases.items.copilotosSol.description,
+      category: t.cases.items.copilotosSol.category,
+      year: "2026",
+      pageUrl: "/cases/copilotos-sol",
+      tags: t.cases.items.copilotosSol.tags,
+    },
+    {
+      id: "copiloto-atendimento",
+      title: t.cases.items.copilotoAtendimento.title,
+      subtitle: t.cases.items.copilotoAtendimento.subtitle,
+      description: t.cases.items.copilotoAtendimento.description,
+      category: t.cases.items.copilotoAtendimento.category,
+      year: "2026",
+      pageUrl: "/cases/copiloto-atendimento",
+      tags: t.cases.items.copilotoAtendimento.tags,
+    },
+    {
+      id: "automacao-financeira",
+      title: t.cases.items.automacaoFinanceira.title,
+      subtitle: t.cases.items.automacaoFinanceira.subtitle,
+      description: t.cases.items.automacaoFinanceira.description,
+      category: t.cases.items.automacaoFinanceira.category,
+      year: "2026",
+      pageUrl: "/cases/automacao-financeira",
+      tags: t.cases.items.automacaoFinanceira.tags,
     },
     {
       id: "mais-60-saude",
@@ -128,7 +168,7 @@ const Cases = () => {
 
 
   return (
-    <section id="cases" className="pt-16 pb-16 bg-muted/30">
+    <section className="pt-16 pb-16 bg-muted/30">
       <div className="container mx-auto px-4">
         <div className="mb-16">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">
@@ -200,6 +240,30 @@ const caseColors: Record<string, { border: string; badge: string; icon: string; 
     button: "bg-violet-700 hover:bg-violet-800 dark:bg-violet-700 dark:hover:bg-violet-800",
   },
   "onde-ir-digital": {
+    border: "border-l-green-600",
+    badge: "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300",
+    icon: "text-green-700 dark:text-green-400",
+    button: "bg-green-700 hover:bg-green-800 dark:bg-green-700 dark:hover:bg-green-800",
+  },
+  "copilotos-sol": {
+    border: "border-l-blue-600",
+    badge: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
+    icon: "text-blue-700 dark:text-blue-400",
+    button: "bg-blue-700 hover:bg-blue-800 dark:bg-blue-700 dark:hover:bg-blue-800",
+  },
+  "copiloto-atendimento": {
+    border: "border-l-rose-600",
+    badge: "bg-rose-100 text-rose-800 dark:bg-rose-900/30 dark:text-rose-300",
+    icon: "text-rose-700 dark:text-rose-400",
+    button: "bg-rose-700 hover:bg-rose-800 dark:bg-rose-700 dark:hover:bg-rose-800",
+  },
+  "automacao-financeira": {
+    border: "border-l-amber-600",
+    badge: "bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-300",
+    icon: "text-amber-700 dark:text-amber-400",
+    button: "bg-amber-700 hover:bg-amber-800 dark:bg-amber-700 dark:hover:bg-amber-800",
+  },
+  "onde-ir": {
     border: "border-l-emerald-600",
     badge: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300",
     icon: "text-emerald-700 dark:text-emerald-400",

@@ -1,76 +1,160 @@
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, GraduationCap, Award, ExternalLink } from "lucide-react";
+import { Calendar, GraduationCap, Award, Languages, Users } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+const contentByLanguage = {
+  pt: {
+    education: [
+      {
+        degree: "Business analytics",
+        institution: "Harvard Business School",
+        period: "Ago - Out 2025",
+        type: "Curso de curta duração",
+        description: "Análise de dados, Análise estatística, Análise de negócios, Inteligência Artificial (AI), Desenvolvimento de produtos, Estratégia digital e empresarial.",
+      },
+      {
+        degree: "Gestão e desenvolvimento de produtos digitais",
+        institution: "PUC Minas",
+        period: "2022 - 2023",
+        type: "Pós-graduação Lato Sensu",
+        description: "Inteligência de negócios (BI), Operações de TI, Gestão de projetos, Gestão de produtos, Metodologias ágeis.",
+      },
+      {
+        degree: "Bacharelado em Letras",
+        institution: "Universidade Federal de Minas Gerais (UFMG)",
+        period: "2016 - 2021",
+        type: "Graduação",
+        description: "Comunicação, inglês avançado, negociação, técnicas de argumentação, técnicas de discurso, retórica e argumentação.",
+      },
+    ],
+    certifications: [
+      {
+        name: "AI Product Specialist",
+        issuer: "PM3",
+        date: "Fevereiro 2026",
+        description: "Gestão de produtos de IA: discovery, avaliação e métricas de soluções com IA generativa.",
+        level: "Especialização",
+      },
+      {
+        name: "Professional Scrum Product Owner™ II (PSPO II)",
+        issuer: "Scrum.org",
+        date: "Janeiro 2024",
+        description: "Certificação avançada em gestão de produtos sob o framework Scrum, indicando profundo domínio sobre entrega de valor.",
+        level: "Avançado",
+        featured: true,
+      },
+      {
+        name: "Professional Scrum Product Owner™ I (PSPO I)",
+        issuer: "Scrum.org",
+        date: "Janeiro 2023",
+        description: "Fundamentação sólida em fundamentos de Scrum e gestão de backlog.",
+        level: "Fundamental",
+      },
+      {
+        name: "Cloud Digital Leader Certification",
+        issuer: "Google",
+        date: "Fevereiro 2025",
+        expiry: "Fevereiro 2028",
+        description: "Conhecimento estratégico sobre soluções em nuvem (GCP) e análise digital.",
+        level: "Profissional",
+      },
+      {
+        name: "Design de Serviço",
+        issuer: "PM3",
+        date: "Janeiro 2024",
+        description: "Competências em Design Thinking e abordagem centrada no usuário para produtos e serviços.",
+        level: "Especialização",
+      },
+    ],
+    languages: [
+      { name: "Português", level: "Nativo" },
+      { name: "Inglês", level: "Fluente" },
+      { name: "Espanhol", level: "Intermediário" },
+    ],
+    community: [
+      "Coordenador do Pocket PCamp BH (PM3), desde 2026",
+      "Case Onde Ir selecionado para o AWS Summit São Paulo 2026",
+    ],
+  },
+  en: {
+    education: [
+      {
+        degree: "Business Analytics",
+        institution: "Harvard Business School",
+        period: "Aug - Oct 2025",
+        type: "Short course",
+        description: "Data analysis, statistical analysis, business analysis, artificial intelligence (AI), product development, digital and business strategy.",
+      },
+      {
+        degree: "Digital Product Management and Development",
+        institution: "PUC Minas",
+        period: "2022 - 2023",
+        type: "Postgraduate certificate",
+        description: "Business intelligence (BI), IT operations, project management, product management, agile methodologies.",
+      },
+      {
+        degree: "Bachelor's Degree in Languages and Literature",
+        institution: "Federal University of Minas Gerais (UFMG)",
+        period: "2016 - 2021",
+        type: "Undergraduate degree",
+        description: "Communication, advanced English, negotiation, argumentation, discourse and rhetoric.",
+      },
+    ],
+    certifications: [
+      {
+        name: "AI Product Specialist",
+        issuer: "PM3",
+        date: "February 2026",
+        description: "AI product management: discovery, evaluation and metrics for generative AI solutions.",
+        level: "Specialization",
+      },
+      {
+        name: "Professional Scrum Product Owner™ II (PSPO II)",
+        issuer: "Scrum.org",
+        date: "January 2024",
+        description: "Advanced certification in product management under the Scrum framework, focused on value delivery.",
+        level: "Advanced",
+        featured: true,
+      },
+      {
+        name: "Professional Scrum Product Owner™ I (PSPO I)",
+        issuer: "Scrum.org",
+        date: "January 2023",
+        description: "Solid grounding in Scrum fundamentals and backlog management.",
+        level: "Foundational",
+      },
+      {
+        name: "Cloud Digital Leader Certification",
+        issuer: "Google",
+        date: "February 2025",
+        expiry: "February 2028",
+        description: "Strategic knowledge of cloud solutions (GCP) and digital analytics.",
+        level: "Professional",
+      },
+      {
+        name: "Service Design",
+        issuer: "PM3",
+        date: "January 2024",
+        description: "Design Thinking and a user-centered approach to products and services.",
+        level: "Specialization",
+      },
+    ],
+    languages: [
+      { name: "Portuguese", level: "Native" },
+      { name: "English", level: "Fluent" },
+      { name: "Spanish", level: "Intermediate" },
+    ],
+    community: [
+      "Coordinator of Pocket PCamp BH (PM3), since 2026",
+      "Onde Ir case selected for AWS Summit São Paulo 2026",
+    ],
+  },
+};
+
 const Education = () => {
-  const { t } = useLanguage();
-  const education = [
-    {
-      degree: "Business analytics",
-      institution: "Harvard Business School",
-      period: "2025",
-      status: "Em andamento",
-      type: "Especialização",
-      description: "Análise de dados, Análise estatística, Análise de negócios, Inteligência Artificial (AI), Desenvolvimento de produtos, Estratégia digital e empresarial.",
-      skills: ["Business Analytics", "AI", "Estratégia Digital", "KPIs", "Product Development"]
-    },
-    {
-      degree: "Gestão e desenvolvimento de produtos digitais",
-      institution: "PUC Minas",
-      period: "2022 - 2023",
-      status: "Concluído",
-      type: "Pós-graduação Lato Sensu",
-      description: "Inteligência de negócios (BI), Operações de TI, Gestão de projetos, Gestão de produtos, Metodologias ágeis.",
-      skills: ["Product Management", "Business Intelligence", "Metodologias Ágeis", "Gestão de Projetos"]
-    },
-    {
-      degree: "Bacharelado em Letras",
-      institution: "Universidade Federal de Minas Gerais (UFMG)",
-      period: "2016 - 2021",
-      status: "Concluído",
-      type: "Graduação",
-      description: "Comunicação, inglês avançado, negociação, técnicas de argumentação, técnicas de discurso, retórica e argumentação.",
-      skills: ["Comunicação", "Inglês Avançado", "Negociação", "Retórica"]
-    }
-  ];
-
-  const certifications = [
-    {
-      name: "Professional Scrum Product Owner™ II (PSPO II)",
-      issuer: "Scrum.org",
-      date: "Janeiro 2024",
-      status: "Ativo",
-      description: "Certificação avançada em gestão de produtos sob o framework Scrum, indicando profundo domínio sobre entrega de valor.",
-      level: "Avançado"
-    },
-    {
-      name: "Professional Scrum Product Owner™ I (PSPO I)", 
-      issuer: "Scrum.org",
-      date: "Janeiro 2023",
-      status: "Ativo",
-      description: "Fundamentação sólida em fundamentos de Scrum e gestão de backlog.",
-      level: "Fundamental"
-    },
-    {
-      name: "Cloud Digital Leader Certification",
-      issuer: "Google",
-      date: "Fevereiro 2025",
-      expiry: "Fevereiro 2028",
-      status: "Ativo",
-      description: "Conhecimento estratégico sobre soluções em nuvem (GCP) e análise digital.",
-      level: "Profissional"
-    },
-    {
-      name: "Design de Serviço",
-      issuer: "PM3",
-      date: "Janeiro 2024",
-      status: "Ativo",
-      description: "Competências em Design Thinking e abordagem centrada no usuário para produtos e serviços.",
-      level: "Especialização"
-    }
-  ];
-
+  const { t, language } = useLanguage();
+  const { education, certifications, languages, community } = contentByLanguage[language];
 
   return (
     <section id="education" className="pt-16 pb-16 bg-muted/30">
@@ -124,7 +208,7 @@ const Education = () => {
                       <h4 className="font-semibold text-primary leading-tight">{cert.name}</h4>
                       <p className="text-sm text-muted-foreground mt-1">{cert.issuer}</p>
                     </div>
-                    <Badge variant={cert.level === "Avançado" ? "default" : "secondary"} className="text-xs">
+                    <Badge variant={"featured" in cert ? "default" : "secondary"} className="text-xs">
                       {cert.level}
                     </Badge>
                   </div>
@@ -136,7 +220,7 @@ const Education = () => {
                       <Calendar className="w-3 h-3" />
                       {cert.date}
                     </div>
-                    {cert.expiry && (
+                    {"expiry" in cert && (
                       <span className="text-xs text-muted-foreground">
                         {t.education.expires}: {cert.expiry}
                       </span>
@@ -147,6 +231,38 @@ const Education = () => {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+
+        <div className="grid md:grid-cols-2 gap-12">
+          <div>
+            <h3 className="text-2xl font-semibold mb-6 flex items-center gap-2">
+              <Languages className="w-6 h-6 text-primary" />
+              {t.education.languages}
+            </h3>
+            <ul className="space-y-3">
+              {languages.map((item) => (
+                <li key={item.name} className="flex items-center justify-between gap-4 border-b border-border pb-3">
+                  <span className="font-medium">{item.name}</span>
+                  <Badge variant="outline">{item.level}</Badge>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="text-2xl font-semibold mb-6 flex items-center gap-2">
+              <Users className="w-6 h-6 text-primary" />
+              {t.education.community}
+            </h3>
+            <ul className="space-y-3">
+              {community.map((item) => (
+                <li key={item} className="flex gap-2 text-muted-foreground">
+                  <span className="text-primary">•</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

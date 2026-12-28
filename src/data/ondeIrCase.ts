@@ -128,13 +128,13 @@ export const ondeIrCase = {
     title: "De piloto interno a produto escalável",
     milestones: [
       { date: "Ago 2024", label: "Início do desenvolvimento" },
-      { date: "Abr 2025", label: "Piloto interno com colaboradores" },
-      { date: "Jul 2025", label: "Expansão para a carteira Unifácil" },
-      { date: "Set 2025", label: "Campanha de marketing" },
-      { date: "Jan 2026", label: "Versão com triagem de arboviroses" },
-      { date: "Mar 2026", label: "Arquitetura multiagentes" },
-      { date: "Jul 2026", label: "Agente especialista em renovação de receitas" },
-      { date: "Ago 2026", label: "Expansão para todos os clientes Unimed-BH", highlight: true },
+      { date: "Abr 2025", label: "v1.0: agente de pré-triagem e piloto com colaboradores" },
+      { date: "Jun 2025", label: "v1.1: classificação de direcionamento, com menos saídas inconclusivas" },
+      { date: "Set 2025", label: "v1.2: saída eletiva e saúde mental, com abertura para toda a carteira" },
+      { date: "Jan 2026", label: "Campanha de ampliação. Assumo o produto como Product Lead", highlight: true },
+      { date: "Fev 2026", label: "v1.3: algoritmo de identificação de arboviroses" },
+      { date: "Jul–Ago 2026", label: "v1.4: orquestração multiagente com 12 especialistas e Safety Gate" },
+      { date: "Set 2026", label: "Case apresentado no AWS Summit São Paulo" },
     ],
   },
 
@@ -152,7 +152,7 @@ export const ondeIrCase = {
 
   results: {
     eyebrow: "Resultados alcançados",
-    bigNumber: "18,4%",
+    bigNumber: "~18%",
     bigCaption:
       "dos percursos concluídos resultaram em direcionamento para pronto atendimento presencial.",
     metrics: [
@@ -162,7 +162,7 @@ export const ondeIrCase = {
       "+100 mil acessos",
       "+47 mil percursos completos",
     ],
-    footer: "Case premiado e chancelado em nível nacional e internacional.",
+    footer: "Case premiado em 2025 e selecionado para o AWS Summit São Paulo 2026.",
   },
 
   video: {
@@ -254,16 +254,16 @@ export const ondeIrCase = {
           "AWS KMS, Secrets Manager, CloudWatch, IAM e ACM: criptografia, LGPD, rastreabilidade e monitoramento.",
       },
     ],
-    pills: ["Escalável", "Segura e em conformidade", "Sustentável (~29% menos custo computacional)"],
+    pills: ["Escalável", "Segura e em conformidade", "Sustentável (−53% a −58% no custo diário)"],
   },
 
   roi: {
     eyebrow: "Custos e reinvestimentos",
     title: "Eficiência técnica que virou resultado de negócio",
     metrics: [
-      { value: "~29%", label: "Redução do custo computacional com a arquitetura multiagente" },
+      { value: "−53% a −58%", label: "Redução do custo diário de operação após a arquitetura multiagente" },
+      { value: "−57%", label: "Tokens por interação" },
       { value: "5,29%", label: "ROI atual, após reinvestimentos" },
-      { value: "111,15%", label: "ROI projetado em 18 meses" },
     ],
     caption:
       "O retorno já é positivo hoje, mesmo absorvendo o investimento contínuo em evoluções.",
@@ -282,11 +282,13 @@ export const ondeIrCase = {
     eyebrow: "Meu papel",
     title: "O que eu fiz neste case",
     paragraphs: [
-      "Liderei o produto de ponta a ponta: conduzi o discovery com as áreas assistenciais, transformei a dúvida do beneficiário em hipóteses testáveis e desenhei o percurso que vai da conversa até o agendamento efetivo.",
-      "Defini escopo, protocolos e guardrails junto do time clínico e do Comitê Médico — o que a IA responde, o que ela nunca responde e quando ela escala para um humano.",
-      "Decidi a virada para a arquitetura multiagente, priorizando previsibilidade de custo e segurança clínica, e conduzi a evolução da versão 1.3 para a 1.4 com o time de engenharia e dados.",
-      "Depois conduzi a produtização: multi-tenant, LLM-agnóstico e pronto para outras operadoras, levando o Onde Ir do piloto interno ao marketplace do Horizontes Hub.",
+      "Assumi o Onde Ir em janeiro de 2026, com o produto já em produção para toda a carteira da Unimed-BH e a versão 1.3 a caminho.",
+      "Liderei a evolução para a arquitetura multiagente (v1.4): priorização, acompanhamento do time de engenharia e dados, homologação com a área clínica e medição de custo antes e depois.",
+      "Estruturei a governança de melhorias do produto, separando ajustes de produto de mudanças que exigem avaliação clínica.",
+      "Conduzi a produtização para outras operadoras: MVP API-first, versões comerciais, simuladores de custo e propostas técnicas para federações e cooperativas do Sistema Unimed.",
+      "Consolidei o material do case para o AWS Summit São Paulo 2026, com o time e a AWS.",
     ],
+    note: "As versões 1.0 a 1.2 foram construídas antes da minha entrada, por um squad multidisciplinar de médicos, saúde digital, dados, IA e tecnologia.",
     backToCases: "Voltar aos cases",
   },
 } as const;

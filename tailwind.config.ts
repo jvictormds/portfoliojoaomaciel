@@ -55,6 +55,14 @@ export default {
           "deep-foreground": "hsl(var(--case-onde-ir-deep-foreground))",
           accent: "hsl(var(--case-onde-ir-accent))",
         },
+        case: {
+          DEFAULT: "hsl(var(--case))",
+          foreground: "hsl(var(--case-foreground))",
+          soft: "hsl(var(--case-soft))",
+          deep: "hsl(var(--case-deep))",
+          "deep-foreground": "hsl(var(--case-deep-foreground))",
+          "on-deep": "hsl(var(--case-on-deep))",
+        },
         mais60: {
           DEFAULT: "hsl(var(--case-mais60))",
           foreground: "hsl(var(--case-mais60-foreground))",

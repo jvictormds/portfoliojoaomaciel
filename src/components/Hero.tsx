@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Download, ArrowDown, Linkedin, TrendingUp, CreditCard, Users } from "lucide-react";
+import { Download, ArrowDown, Linkedin, TrendingDown, Users, Award } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 // Usar imagem do public/ para evitar bundling e permitir preload
@@ -18,9 +18,9 @@ const Hero = () => {
     }
   };
   const highlights = [
-    { text: t.hero.highlights.growth, icon: TrendingUp },
-    { text: t.hero.highlights.credit, icon: CreditCard },
-    { text: t.hero.highlights.retention, icon: Users }
+    { ...t.hero.highlights.cost, icon: TrendingDown },
+    { ...t.hero.highlights.adoption, icon: Users },
+    { ...t.hero.highlights.summit, icon: Award }
   ];
   return <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-16 lg:pt-0 lg:-mt-16 mb-16">
       <div className="container mx-auto px-4">
@@ -57,8 +57,9 @@ const Hero = () => {
                     >
                       <div className="flex items-center gap-3">
                         <IconComponent className="w-5 h-5 text-primary flex-shrink-0" />
-                        <div className="text-base font-semibold text-primary leading-snug text-left">
-                          {highlight.text}
+                        <div className="text-left">
+                          <div className="text-lg font-bold text-primary leading-snug">{highlight.value}</div>
+                          <div className="text-sm text-muted-foreground leading-snug">{highlight.label}</div>
                         </div>
                       </div>
                     </div>
@@ -98,7 +99,7 @@ const Hero = () => {
                   <source srcSet={profileImageWebP} type="image/webp" />
                   <img 
                     src={profileImageJpg} 
-                    alt="João Maciel - Product Owner e Business Analyst" 
+                    alt="João Maciel, Product Manager de IA aplicada à saúde" 
                     className="w-full h-full object-cover object-top"
                     width={384}
                     height={384}
